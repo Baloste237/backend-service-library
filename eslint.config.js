@@ -6,6 +6,9 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    rules: { '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }] },
+  },
+  {
     // Règle « aucune dépendance à un projet » : un paquet ne sort pas de son dossier
     // et n'importe d'un autre paquet que son API publique (@loicst237/<nom>).
     files: ['packages/**/src/**/*.ts'],
