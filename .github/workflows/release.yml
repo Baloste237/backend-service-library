@@ -32,6 +32,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm build
       - run: pnpm check:pack
+      - run: pnpm check:install
       - run: pnpm test
 
       # Ouvre ou met à jour la « Pull Request de version », puis publie à sa fusion.

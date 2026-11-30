@@ -17,7 +17,8 @@
     "changeset": "changeset",
     "version": "changeset version",
     "release": "pnpm build && changeset publish",
-    "check:pack": "node scripts/check-pack.mjs"
+    "check:pack": "node scripts/check-pack.mjs",
+    "check:install": "node scripts/check-install.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",

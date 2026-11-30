@@ -38,6 +38,8 @@ Ils sont extraits un par un du projet `projet_teck_equipement` après y avoir é
 ```bash
 pnpm install
 pnpm lint && pnpm typecheck && pnpm build && pnpm test
+pnpm check:pack      # contenu publié : aucun secret, .env ni test
+pnpm check:install   # installe chaque paquet dans un projet vierge et le charge en ESM et en CJS
 ```
 
 Node 22.13 ou plus pour développer (exigence de pnpm 11) ; les paquets visent Node 20 ou plus.
