@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write # provenance npm
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm check:pack
+      - run: pnpm test
+
+      # Ouvre ou met à jour la « Pull Request de version », puis publie à sa fusion.
+      # Sans secret NPM_TOKEN, l'étape de publication est ignorée (rien n'est publié).
+      - name: Version ou publication
+        if: ${{ env.HAS_NPM_TOKEN == 'true' }}
+        uses: changesets/action@v1
+        with:
+          version: pnpm run version
+          publish: pnpm release
+          title: "chore: version des paquets"
+          commit: "chore: version des paquets"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: "true"
