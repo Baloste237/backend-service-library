@@ -1,0 +1,66 @@
+{
+  "name": "@loicst237/rbac",
+  "version": "0.1.0",
+  "description": "Autorisation par rôles pour Express : table de permissions injectée, authorize, propriétaire ou administrateur, inspecteur de routes sans garde",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "express",
+    "rbac",
+    "authorization",
+    "roles"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Baloste237/backend-service-library.git",
+    "directory": "packages/rbac"
+  },
+  "peerDependencies": {
+    "@loicst237/auth": "^0.1.0",
+    "@loicst237/errors": "^0.1.0",
+    "express": "^4.18.0 || ^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@loicst237/auth": "workspace:^",
+    "@loicst237/errors": "workspace:^",
+    "@types/express": "^5.0.6",
+    "@types/supertest": "^7.2.1",
+    "express": "^5.3.0",
+    "supertest": "^7.3.2"
+  }
+}
